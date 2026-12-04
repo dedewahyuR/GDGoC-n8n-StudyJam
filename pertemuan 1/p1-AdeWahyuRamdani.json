@@ -1,0 +1,103 @@
+{
+  "name": "p1-webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "p1-input",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "de41416f-56bd-4dcf-bbf9-63af9b8121e7",
+      "name": "Webhook",
+      "webhookId": "e1c9f2eb-74ac-4128-abc2-d6781fa2ae1a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a31fedbe-f37b-4f93-92ab-6ea30ca97ecc",
+              "name": "status",
+              "value": "succes",
+              "type": "string"
+            },
+            {
+              "id": "fee02873-42f2-4f46-be38-086992c34fd0",
+              "name": "message",
+              "value": "=terimakasih  {{ $json.body.nama }} atas pesannya yaitu \"{{ $json.body.pesan }}\"",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a2659c50-4133-406f-a1b9-5dfbb2a3dcef",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "respondWith": "allIncomingItems",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        464,
+        0
+      ],
+      "id": "7059e176-eba0-4a9b-8657-c0bf8d36cbda",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "889584a9-a36d-4401-a132-9f728db1a13f",
+  "meta": {
+    "instanceId": "b0c77c93123e544f6c9a1c7afe27a0ef990b4575b37251ed843a945c005fa745"
+  },
+  "nodeGroups": [],
+  "id": "82vHGPDJwAQH4JfT",
+  "tags": []
+}
